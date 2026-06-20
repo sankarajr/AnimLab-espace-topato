@@ -1,10 +1,8 @@
 <?php
 /**
  * ANIMLAB - Elite STEM Summer Camp Website
- * Main template with PHP form handler and DB insertion
+ * Main template with PHP form handler and CSV insertion
  */
-
-require_once 'db.php';
 
 $message = '';
 $message_class = '';
@@ -20,19 +18,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($parent_name) || empty($whatsapp_number) || empty($child_firstname) || $child_age < 4 || $child_age > 18) {
         $message = "Veuillez remplir tous les champs correctement. L'âge doit être compris entre 4 et 18 ans.";
         $message_class = "alert-danger";
-    } elseif ($db_error) {
-        $message = "Erreur de connexion à la base de données : " . htmlspecialchars($db_error) . ". Veuillez vérifier que votre serveur MySQL est démarré.";
-        $message_class = "alert-danger";
     } else {
-        try {
-            // Insert data using prepared statement
-            $stmt = $pdo->prepare("INSERT INTO registrations (parent_name, whatsapp_number, child_firstname, child_age) VALUES (?, ?, ?, ?)");
-            $stmt->execute([$parent_name, $whatsapp_number, $child_firstname, $child_age]);
+        // Option 1 : Enregistrement dans un fichier CSV
+        $csv_file = __DIR__ . '/inscriptions_animlab_2026.csv';
+        $file_exists = file_exists($csv_file);
+        
+        $fp = fopen($csv_file, 'a');
+        if ($fp) {
+            // Ajouter les en-têtes si le fichier est nouveau
+            if (!$file_exists) {
+                // Utiliser le délimiteur point-virgule souvent mieux lu par Excel français
+                fputcsv($fp, ['Date', 'Nom du Parent', 'Numéro WhatsApp', 'Prénom de l\'enfant', 'Age'], ';');
+            }
+            // Ajouter la nouvelle ligne
+            fputcsv($fp, [date('d/m/Y H:i:s'), $parent_name, $whatsapp_number, $child_firstname, $child_age], ';');
+            fclose($fp);
             
             $message = "Félicitations ! Votre inscription sur la liste d'attente d'ANIMLAB a été enregistrée avec succès. 🚀 Nous vous contacterons très prochainement.";
             $message_class = "alert-success";
-        } catch (\PDOException $e) {
-            $message = "Une erreur est survenue lors de l'enregistrement : " . htmlspecialchars($e->getMessage());
+        } else {
+            $message = "Une erreur est survenue lors de l'enregistrement. Veuillez réessayer plus tard.";
             $message_class = "alert-danger";
         }
     }
