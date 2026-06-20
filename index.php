@@ -82,10 +82,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
 
-    <section>
-        <div class="image-container">
-            <img src="assets/drone_5s.gif" width="1200" style="display:block; margin:auto;">
-            <div class="overlay"></div>
+    <!-- Section Vidéo d'introduction -->
+    <section class="video-banner">
+        <div class="video-container">
+            <img src="assets/drone_5s.gif" alt="ANIMLAB Drone Video">
+            <div class="video-overlay"></div>
         </div>
     </section>
 
@@ -185,37 +186,240 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </section>
 
-    <!-- Placeholder for Agenda section for seamless navigation -->
-    <section class="concept" id="agenda" style="background-color: var(--bg-main); border-top: 1px solid var(--border);">
+    <!-- Section Agenda -->
+    <section class="agenda-section" id="agenda">
         <div class="container">
             <div class="section-header">
-                <h2>Agenda de l'édition d'été 2026</h2>
-                <p>Découvrez les dates clés de notre colonie d'excellence.</p>
+                <h2>Tableau de l'agenda officiel de la colonie scientifique</h2>
+                <p>Découvrez le programme détaillé de notre édition 2026, jour par jour.</p>
             </div>
-            <div style="background: var(--white); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-sm); max-width: 800px; margin: 0 auto;">
-                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
-                    <div>
-                        <strong style="color: var(--accent); font-size: 1.1rem; display: block;">Session 1 : Les Jeunes Inventeurs</strong>
-                        <span style="font-weight: 600; color: var(--primary);">Du 06 Juillet au 20 Juillet 2026</span>
+            
+            <div class="agenda-table-wrapper">
+                <table class="agenda-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Ateliers STEM & Visites</th>
+                            <th>Loisirs, Détente & Sport</th>
+                            <th>Veillées</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="date-col">24 Juil</td>
+                            <td>• Arrivée au Fagapa Lodge (Djilor)<br>• Installation et attribution des chambres</td>
+                            <td>• Découverte du milieu et immersion</td>
+                            <td>• Veillée "Brise-glace"<br>• Établissement des règles de vie collective</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">25 Juil</td>
+                            <td>• Codage et Robotique : Quête du "Robot Perdu" (logique par blocs)</td>
+                            <td>• Baignade à la piscine du Lodge<br>• Tournoi de Beach Soccer sur la plage</td>
+                            <td>• Veillée "Casino des Sciences" (jeux de logique et énigmes)</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">26 Juil</td>
+                            <td>• Physique-Chimie : Défi "Expérience chimique amusante"</td>
+                            <td>• Balade en pirogue traditionnelle dans les bolongs avec guide local</td>
+                            <td>• Observation des étoiles sur le ponton du Lodge</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">27 Juil</td>
+                            <td>• Impression 3D : Initiation à la Modélisation et (MakerBot)</td>
+                            <td>• Grand jeu de stratégie "La Capture du Drapeau" en forêt</td>
+                            <td>• Ciné-Débat : L'impact de l'Intelligence Artificielle</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">28 Juil</td>
+                            <td>• VISITE INDUSTRIELLE : Lignes de fabrication de batteries chez Solance Industries SA</td>
+                            <td>• Route d'étape vers Thiès<br>• Installation, détente et grands jeux sportifs</td>
+                            <td>• Veillée "Grand Quiz" sur l'énergie, le solaire et la matière</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">29 Juil</td>
+                            <td>• Intelligence Artificielle : Création d'un chatbot interactif par les enfants</td>
+                            <td>• Olympiades de Djilor (parcours d'obstacles et cohésion d'équipe)</td>
+                            <td>• Soirée Karaoké et Scène d'expression libre</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">30 Juil</td>
+                            <td>• Aérodynamisme : Conception et test de planeurs légers en équipe</td>
+                            <td>• Grand tournoi de volleyball<br>• Relais aquatiques dans la piscine</td>
+                            <td>• Contes traditionnels du Sine Saloum autour du feu de camp</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">31 Juil</td>
+                            <td>• Énergie Solaire : Câblage de circuits pour notre maison miniature 3D</td>
+                            <td>• Sortie éco-touristique guidée dans les mangroves (faune et flore)</td>
+                            <td>• "Veillée Cluedo" : enquête policière et analyses scientifiques</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">1er Aout</td>
+                            <td>• VISITE TECHNOLOGIQUE : Simulateurs de vol aux Écoles d'Aéronautique et de Drones</td>
+                            <td>• Voyage de retour vers Djilor (Saloum)<br>• Arrêt goûter et temps de repos</td>
+                            <td>• Vidéos et analyses de démonstrations de voltiges aériennes</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">2 Aout</td>
+                            <td>• Télépilotage : Parcours d'obstacles réel en mini-drones</td>
+                            <td>• Chasse au trésor géante aux abords du lodge (coordonnées GPS)</td>
+                            <td>• Veillée barbecue festif sous les étoiles</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">3 Aout</td>
+                            <td>• Réalité Virtuelle : Immersion spatiale (exploration du système solaire)</td>
+                            <td>• Atelier de percussions traditionnelles</td>
+                            <td>• "Astro-Nuit" : repérage final et mythologie des constellations</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">4 Aout</td>
+                            <td>• Lancement du Hackathon : Prototypage de solutions écologiques d'avenir</td>
+                            <td>• Tournoi de tennis de table et de babyfoot au Lodge</td>
+                            <td>• Répétition générale des sketchs, chants et présentations</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">5 Aout</td>
+                            <td>• Hackathon (Finalisation) : Maquettes finales et pitchs d'équipes</td>
+                            <td>• Grand carnaval costumé dans le village de Djilor</td>
+                            <td>• "La Nuit des Talents" (spectacle préparé par les enfants)</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">6 Aout</td>
+                            <td>• CÉRÉMONIE OFFICIELLE : Présentations scientifiques devant le jury d'experts</td>
+                            <td>• Remise des diplômes officiels<br>• Remise des Trophées ASPIT<br>• Pool Party</td>
+                            <td>• Grande boum de clôture<br>• Spectacle lumineux d'adieu</td>
+                        </tr>
+                        <tr>
+                            <td class="date-col">7 Aout</td>
+                            <td>• Rangement des chambres, bouclage des bagages et adieux</td>
+                            <td>• Voyage de retour en bus vers Dakar<br>• Chants de colonies et souvenirs</td>
+                            <td>• Retrouvailles officielles avec les familles à Dakar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organigramme -->
+    <section class="team-org" id="equipe" style="background-color: var(--bg-main);">
+        <div class="container">
+            <div class="section-header">
+                <h2>EQUIPE D'ENCADREMENT</h2>
+                <p>Conseil pédagogique et Mentorat</p>
+            </div>
+            
+            <!-- Level 1 & 2: Conseil pédagogique -->
+            <div class="org-grid-top">
+                <div class="org-card horizontal">
+                    <div class="org-avatar"><img src="assets/equipe/Dr_Ibrahima _GIROUX.jpeg" alt="Dr Ibrahima GIROUX"></div>
+                    <div class="org-info">
+                        <h4>Dr Ibrahima GIROUX</h4>
+                        <p>Pédopsychologue d'élite Educhance (Enseignant chercheur - UGB) conseiller pédagogique</p>
                     </div>
-                    <span style="background: rgba(37, 99, 235, 0.1); color: var(--primary-light); padding: 6px 12px; border-radius: 50px; font-size: 0.85rem; font-weight: 600;">8 - 12 ans</span>
                 </div>
-                
-                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
-                    <div>
-                        <strong style="color: var(--accent); font-size: 1.1rem; display: block;">Session 2 : Future Tech & AI</strong>
-                        <span style="font-weight: 600; color: var(--primary);">Du 24 Juillet au 07 Août 2026</span>
+                <div class="org-card horizontal">
+                    <div class="org-avatar"><img src="assets/equipe/jule_diawara.jpeg" alt="Souleymane DIAWARA"></div>
+                    <div class="org-info">
+                        <h4>Souleymane DIAWARA</h4>
+                        <p>Directeur de CE & Instructeur, spécialiste en Education aux Médias</p>
                     </div>
-                    <span style="background: rgba(37, 99, 235, 0.1); color: var(--primary-light); padding: 6px 12px; border-radius: 50px; font-size: 0.85rem; font-weight: 600;">13 - 18 ans</span>
                 </div>
-                
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
-                    <div>
-                        <strong style="color: var(--accent); font-size: 1.1rem; display: block;">Session 3 : Eco-Science & Exploration</strong>
-                        <span style="font-weight: 600; color: var(--primary);">Du 10 Août au 24 Août 2026</span>
+                <div class="org-card horizontal">
+                    <div class="org-avatar"><img src="assets/equipe/dembo_diakité.jpeg" alt="M. Dembo DIAKITÉ"></div>
+                    <div class="org-info">
+                        <h4>M. Dembo DIAKITÉ</h4>
+                        <p>Président de l'Association des Professeurs de Physique Chimie du Sénégal, Conseiller Chargé de programme STEM</p>
                     </div>
-                    <span style="background: rgba(37, 99, 235, 0.1); color: var(--primary-light); padding: 6px 12px; border-radius: 50px; font-size: 0.85rem; font-weight: 600;">9 - 15 ans</span>
                 </div>
+                <div class="org-card horizontal">
+                    <div class="org-avatar"><img src="assets/equipe/mikael_yara.jpeg" alt="Mikael YARA"></div>
+                    <div class="org-info">
+                        <h4>Mikael YARA</h4>
+                        <p>Professeur de PC et spécialiste en applications innovantes technologique</p>
+                    </div>
+                </div>
+                <div class="org-card horizontal">
+                    <div class="org-avatar"><img src="assets/equipe/Mouhamadou_GUEYE.jpeg" alt="Mouhamadou GUEYE"></div>
+                    <div class="org-info">
+                        <h4>Mouhamadou GUEYE</h4>
+                        <p>Ingénieur Statisticien | Directeur des Collectivités Educatives Mentor en Programmation et conception 3D</p>
+                    </div>
+                </div>
+                <div class="org-card horizontal">
+                    <div class="org-avatar"><img src="assets/equipe/Oumar_Diouf.jpeg" alt="M. Dembo DIAKITÉ"></div>
+                    <div class="org-info">
+                        <h4>Oumar Diouf</h4>
+                        <p>Animateur scientifique en astronomie, membre de l'ASPA</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Separator -->
+            <div class="org-separator">
+                <h3>ANIMATION CE - MEDIATION SCIENTIFIQUE</h3>
+            </div>
+
+            <!-- Level 3: Animation CE -->
+            <div class="org-grid-bottom">
+                <div class="org-card vertical">
+                    <div class="org-avatar"><img src="assets/equipe/papis_gaye.jpeg" alt="Papis GAYE"></div>
+                    <div class="org-info">
+                        <h4>Papis GAYE</h4>
+                        <p>Coach en coding moteur</p>
+                    </div>
+                </div>
+                <div class="org-card vertical">
+                    <div class="org-avatar">KD</div>
+                    <div class="org-info">
+                        <h4>Khoudia DIOP</h4>
+                        <p>Coach Senior en Algorithme & Robotique Pédagogique</p>
+                    </div>
+                </div>
+                <div class="org-card vertical">
+                    <div class="org-avatar">AD</div>
+                    <div class="org-info">
+                        <h4>Amina DIAW</h4>
+                        <p>Médiatrice Scientifique & Modélisation 3D</p>
+                    </div>
+                </div>
+                <div class="org-card vertical">
+                    <div class="org-avatar"><img src="assets/equipe/moustapha_bodian.jpeg" alt="Moustapha BODIAN"></div>
+                    <div class="org-info">
+                        <h4>Moustapha BODIAN</h4>
+                        <p>Coach en Electromécanique & Systèmes Embarqués</p>
+                    </div>
+                </div>
+                <div class="org-card vertical">
+                    <div class="org-avatar"><img src="assets/equipe/Alioune_Badara_Diop.jpg" alt="Alioune Badara DIOP"></div>
+                    <div class="org-info">
+                        <h4>Alioune Badara DIOP</h4>
+                        <p>Coach Junior Developer & Codage Visuel</p>
+                    </div>
+                </div>
+                <div class="org-card vertical">
+                    <div class="org-avatar"><img src="assets/equipe/Madeleine_rofé_diagne.jpeg" alt="Madeleine Rofé DIAGNE"></div>
+                    <div class="org-info">
+                        <h4>Madeleine Rofé DIAGNE</h4>
+                        <p>Coach en psychosocial & coding visuel</p>
+                    </div>
+                </div>
+                <div class="org-card vertical">
+                    <div class="org-avatar"><img src="assets/equipe/dieynaba_diallo.jpeg" alt="Dieynaba DIALLO"></div>
+                    <div class="org-info">
+                        <h4>Dieynaba DIALLO</h4>
+                        <p>Coach en animation ludique</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partenaires -->
+    <section class="partners" id="partenaires" style="background-color: var(--bg-main);">
+        <div class="container">
+            <div class="partners-container">
+                <img src="assets/partenaires.PNG" alt="Logos des partenaires EspacesTopatoo-AnimLab" class="partners-img">
             </div>
         </div>
     </section>
